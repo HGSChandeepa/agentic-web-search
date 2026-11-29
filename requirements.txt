@@ -1,0 +1,3 @@
+httpx
+sentence-transformers
+trafilatura

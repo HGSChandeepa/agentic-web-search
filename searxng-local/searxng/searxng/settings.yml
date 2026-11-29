@@ -9,8 +9,3 @@ search:
   formats:
     - html
     - json
-
-search:
-  formats:
-    - html
-    - json

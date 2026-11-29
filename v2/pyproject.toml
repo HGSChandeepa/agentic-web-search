@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-search"
+version = "2.0.0"
+description = "Free, self-hosted web search for AI agents: SearXNG + page extraction + local reranking."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx[http2]>=0.28",
+    "pydantic>=2.7",
+    "sentence-transformers>=4.0",
+    "trafilatura>=2.0",
+    "pypdf>=5.0",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.115", "uvicorn>=0.30"]
+mcp = ["mcp>=2.0"]
+browser = ["playwright>=1.45"]
+onnx = ["sentence-transformers[onnx]>=4.0"]
+dev = ["pytest>=8", "fastapi>=0.115", "uvicorn>=0.30", "mcp>=2.0", "pymupdf>=1.24"]
+
+[project.scripts]
+agentic-search = "agentic_search.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentic_search*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
